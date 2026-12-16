@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8f1"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>Ours — Household Finance</title>
+</head>
+<body>
+<div id="app">
+  <header class="topbar"><div><div class="eyebrow">YOUR LITTLE MONEY SPACE</div><h1>ours<span>✳</span></h1></div><button id="logoutBtn" class="icon-btn hidden" title="Keluar">↗</button></header>
+  <section id="authView" class="auth-card">
+    <div class="hero-orb">✿</div><p class="eyebrow">HOUSEHOLD FINANCE TRACKER</p><h2>Money feels better<br>when managed <em>together.</em></h2>
+    <p class="muted">Masuk dengan akun rumah tangga yang sama di kedua perangkat.</p>
+    <label>Email rumah tangga<input id="email" type="email" placeholder="kalian@email.com" autocomplete="username"></label>
+    <label>Password<input id="password" type="password" placeholder="Minimal 6 karakter" autocomplete="current-password"></label>
+    <button id="loginBtn" class="primary">Masuk</button><button id="signupBtn" class="text-btn">Buat akun rumah tangga baru</button>
+    <p id="authMsg" class="message"></p>
+  </section>
+  <main id="mainView" class="hidden">
+    <section class="month-row"><div><p class="eyebrow">OVERVIEW</p><h2 id="monthLabel">Bulan ini</h2></div><input id="monthPicker" type="month"></section>
+    <section class="balance-card">
+      <div class="balance-head"><span>Total cashflow bulan ini</span><span class="spark">✦</span></div>
+      <h2 id="netTotal">Rp0</h2>
+      <div class="money-grid"><div><span class="dot income-dot"></span><small>Pemasukan</small><b id="incomeTotal">Rp0</b></div><div><span class="dot expense-dot"></span><small>Pengeluaran</small><b id="expenseTotal">Rp0</b></div></div>
+      <div class="blob blob-one"></div><div class="blob blob-two"></div>
+    </section>
+    <section class="quick-actions">
+      <button data-type="income" class="quick income-q"><span>＋</span>Tambah income</button>
+      <button data-type="expense" class="quick expense-q"><span>－</span>Tambah spending</button>
+    </section>
+    <section class="section-head"><div><p class="eyebrow">YOUR PLAN</p><h3>Budget bulan ini</h3></div><button id="budgetBtn" class="small-link">Atur budget</button></section>
+    <section id="budgetSummary" class="budget-card"><p class="muted">Belum ada budget untuk bulan ini.</p></section>
+    <section class="section-head"><div><p class="eyebrow">THE DETAILS</p><h3>Transaksi terbaru</h3></div><button id="allTxBtn" class="small-link">Lihat semua</button></section>
+    <section id="txList" class="tx-list"><p class="muted">Belum ada transaksi.</p></section>
+    <nav class="bottom-nav">
+      <button class="active" data-tab="home"><span>⌂</span>Home</button><button data-tab="reports"><span>◔</span>Report</button><button id="addNav"><span class="plus">＋</span></button><button data-tab="accounts"><span>▤</span>Accounts</button><button data-tab="settings"><span>⚙</span>More</button>
+    </nav>
+  </main>
+  <section id="pageView" class="hidden"></section>
+</div>
+<div id="modal" class="modal hidden"><div class="sheet"><div class="sheet-top"><div class="grab"></div><button id="closeModal">✕</button></div><div id="modalContent"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,53 @@
+-- Jalankan seluruh SQL ini di Supabase > SQL Editor > New query.
+create table if not exists public.wallets (
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references auth.users(id) on delete cascade,
+ name text not null, kind text not null default 'cash',
+ opening_balance numeric not null default 0,
+ created_at timestamptz not null default now()
+);
+create table if not exists public.categories (
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references auth.users(id) on delete cascade,
+ name text not null, kind text not null check(kind in ('income','expense')),
+ emoji text not null default '✳', color text not null default '#f7c6d0'
+);
+create table if not exists public.transactions (
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references auth.users(id) on delete cascade,
+ wallet_id uuid references public.wallets(id) on delete set null,
+ category_id uuid references public.categories(id) on delete set null,
+ kind text not null check(kind in ('income','expense')),
+ amount numeric not null check(amount > 0),
+ note text not null default '', tx_date date not null default current_date,
+ created_at timestamptz not null default now()
+);
+create table if not exists public.budgets (
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references auth.users(id) on delete cascade,
+ category_id uuid references public.categories(id) on delete cascade,
+ month text not null, amount numeric not null check(amount > 0),
+ unique(user_id,category_id,month)
+);
+create table if not exists public.recurring (
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references auth.users(id) on delete cascade,
+ wallet_id uuid references public.wallets(id) on delete set null,
+ category_id uuid references public.categories(id) on delete set null,
+ kind text not null check(kind in ('income','expense')),
+ amount numeric not null check(amount > 0), note text not null default '',
+ day_of_month int not null check(day_of_month between 1 and 31),
+ active boolean not null default true,
+ last_created_month text
+);
+alter table public.wallets enable row level security;
+alter table public.categories enable row level security;
+alter table public.transactions enable row level security;
+alter table public.budgets enable row level security;
+alter table public.recurring enable row level security;
+do $$ declare t text; begin
+ foreach t in array array['wallets','categories','transactions','budgets','recurring'] loop
+  execute format('drop policy if exists "household own rows" on public.%I',t);
+  execute format('create policy "household own rows" on public.%I for all using (auth.uid() = user_id) with check (auth.uid() = user_id)',t);
+ end loop;
+end $$;
