@@ -1,6 +1,6 @@
 // Ours Household Finance — configure Supabase below.
-const SUPABASE_URL='PASTE_YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY='PASTE_YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL='https://qvliyxhmstfcmtxtynnn.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_3q3Q1Rfp_g3fYOvc90yI0g_JbMbDe84';
 const $=s=>document.querySelector(s);
 let sb=null,user=null,month=new Date().toISOString().slice(0,7),txs=[],cats=[],wallets=[],budgets=[],recurs=[],tab='home';
 const defaults=[['Salary','income','💵'],['Business','income','🛍️'],['Other income','income','✨'],['Groceries','expense','🥑'],['Baby','expense','🧸'],['Home','expense','🏡'],['Transport','expense','🚗'],['Bills','expense','💡'],['Shopping','expense','🛒'],['Health','expense','🌷'],['Entertainment','expense','🎀'],['Other','expense','✳']];
